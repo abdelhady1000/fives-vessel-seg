@@ -31,7 +31,12 @@ Dice by eye condition (50 photos each):
 - Glaucoma scores lowest partly because of two very dark photos, `122_G` and `123_G`, where both models fail
   (Dice 0.07 to 0.12). Without them, glaucoma Dice is 0.881 for U-Net and 0.850 for SA-UNet.
 
-Scores for every photo are in [`results/`](results/).
+How each model classified every pixel of the 200 test photos:
+
+![Pixel classification for U-Net and SA-UNet](results/pixel_classes.png)
+
+These percentages pool all pixels, so they differ slightly from the per-photo averages above. Scores for every photo
+are in [`results/`](results/).
 
 ## Models
 
@@ -90,6 +95,7 @@ python train.py unet
 python train.py sa_unet
 python evaluate.py unet    # choose the cut-off on validation, then score the test set
 python evaluate.py sa_unet
+python figures.py          # comparison figures and pixel chart
 
 # Planned YOLO comparison: put yolo11s-seg.pt and yolo26s-seg.pt in dl-project/weights first
 python yolo_data.py        # convert masks for YOLO
@@ -106,6 +112,7 @@ python train_yolo.py yolo26s-seg
 | `src/models.py` | U-Net and SA-UNet |
 | `src/train.py` | Trains either U-Net |
 | `src/evaluate.py` | Scores a trained model and draws example results |
+| `src/figures.py` | Draws the paper-style comparison figures and the pixel chart |
 | `src/yolo_data.py`, `src/train_yolo.py` | Data conversion and training for the YOLO models |
 | `results/split.csv` | Which set each photo belongs to |
 | `results/mask_fixes.csv` | How each of the 18 masks was corrected |

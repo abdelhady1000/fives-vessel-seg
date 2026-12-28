@@ -1,0 +1,3 @@
+model,correct_vessel,missed_vessel,false_alarm,correct_background
+U-Net,53876434.0,5901057.0,4604984.0,774478325.0
+SA-UNet,54614734.0,5162757.0,8703667.0,770379642.0
