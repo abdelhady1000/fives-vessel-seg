@@ -1,0 +1,15 @@
+# Data, papers and other people's work are not published here
+Dataset/
+Duplicates_to_review/
+Removed_duplicates/
+Edge_lines_to_review/
+FIVES_project*/
+*.pdf
+*.docx
+
+# Generated files
+__pycache__/
+runs/
+*.pt
+*.npy
+.claude/
