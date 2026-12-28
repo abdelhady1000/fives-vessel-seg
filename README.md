@@ -133,6 +133,17 @@ Generated files go to `dl-project` in your home folder. The dataset is not inclu
 - FIVES has 800 photos from 573 patients but no patient IDs, so one person's eyes may be in both train and test.
 - All photos come from one hospital and one camera model.
 
+## Next steps
+
+None of these have been done yet.
+
+- **Results by photo quality.** FIVES includes a quality sheet that rates every photo as good or poor for lighting and
+  colour, blur, and contrast. The scores above already include the poor photos, but are not split by quality. Comparing
+  good and poor photos would show how much quality affects each model.
+- **Enhancing poor photos.** Try contrast enhancement (CLAHE) and lighting correction before the model sees the photo,
+  and check on the validation set whether poor photos improve.
+- **YOLO comparison.** Train and score YOLO11-seg and YOLO26-seg.
+
 ## References
 
 - Jin, K. et al. FIVES: A Fundus Image Dataset for Artificial Intelligence based Vessel Segmentation. *Sci Data* 9, 475 (2022).
