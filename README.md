@@ -4,7 +4,6 @@ Finding blood vessels in eye (fundus) photos, pixel by pixel. We compare four mo
 [FIVES dataset](https://doi.org/10.1038/s41597-022-01564-3) and check whether the results hold for each
 eye condition: AMD, diabetic retinopathy, glaucoma and normal eyes.
 
-Course project for AIS412 Deep Learning, Nile University, Fall 2026.
 
 > **Status:** data preparation is finished. U-Net and SA-UNet are being trained. The YOLO
 > models are planned and have not been trained yet. Results will be added here once both U-Nets are scored on the test set.
