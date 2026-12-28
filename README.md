@@ -5,15 +5,40 @@ Finding blood vessels in eye (fundus) photos, pixel by pixel. We compare four mo
 eye condition: AMD, diabetic retinopathy, glaucoma and normal eyes.
 
 
-> **Status:** data preparation is finished. U-Net and SA-UNet are being trained. The YOLO
-> models are planned and have not been trained yet. Results will be added here once both U-Nets are scored on the test set.
+> **Status:** data preparation is finished. U-Net and SA-UNet are trained and scored
+> on the test set. The YOLO models are planned and have not been trained yet.
+
+## Results
+
+Average over the 200 test photos, one training run per model:
+
+| Model | Dice | IoU | Sensitivity | Specificity |
+|---|---|---|---|---|
+| **U-Net** | **0.892** | **0.816** | 0.878 | **0.994** |
+| SA-UNet | 0.866 | 0.776 | **0.890** | 0.989 |
+
+Dice by eye condition (50 photos each):
+
+| Model | AMD | Diabetic retinopathy | Glaucoma | Normal |
+|---|---|---|---|---|
+| U-Net | 0.921 | 0.894 | 0.850 | 0.904 |
+| SA-UNet | 0.894 | 0.868 | 0.819 | 0.885 |
+
+- U-Net scored higher than SA-UNet on 195 of the 200 photos. SA-UNet finds slightly more vessel pixels but marks
+  more false ones.
+- This does not show that SA-UNet is a weaker design. Its training stopped early at epoch 35 of 60, while the learning
+  rate was still high, and U-Net ran all 60. SA-UNet's chosen cut-off (0.7) was also the highest one we tried.
+- Glaucoma scores lowest partly because of two very dark photos, `122_G` and `123_G`, where both models fail
+  (Dice 0.07 to 0.12). Without them, glaucoma Dice is 0.881 for U-Net and 0.850 for SA-UNet.
+
+Scores for every photo are in [`results/`](results/).
 
 ## Models
 
 | Model | Why it is included | Status |
 |---|---|---|
-| U-Net (18 layers) | Baseline, from the SA-UNet paper | Training from scratch |
-| [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention | Training from scratch |
+| U-Net (18 layers) | Baseline, from the SA-UNet paper | Trained from scratch |
+| [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention | Trained from scratch |
 | YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels | Planned |
 | YOLO26-seg | Newer version of the same approach | Planned |
 
