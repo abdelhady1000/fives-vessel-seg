@@ -31,6 +31,15 @@ Dice by eye condition (50 photos each):
 - Glaucoma scores lowest partly because of two very dark photos, `122_G` and `123_G`, where both models fail
   (Dice 0.07 to 0.12). Without them, glaucoma Dice is 0.881 for U-Net and 0.850 for SA-UNet.
 
+Two test photos per eye condition, one lower-scoring and one higher-scoring. White is correct, red is a false alarm,
+blue is a missed vessel:
+
+![Comparison of ground truth, U-Net and SA-UNet on eight test photos](results/comparison_grid.png)
+
+A closer look at the area where the two models make the most mistakes:
+[`results/comparison_zoom.png`](results/comparison_zoom.png). The eye photos in both figures are from the
+[FIVES dataset](https://doi.org/10.6084/m9.figshare.19688169.v1) (Jin et al., 2022).
+
 How each model classified every pixel of the 200 test photos:
 
 ![Pixel classification for U-Net and SA-UNet](results/pixel_classes.png)
