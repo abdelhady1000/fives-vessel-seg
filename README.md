@@ -6,16 +6,17 @@ eye condition: AMD, diabetic retinopathy, glaucoma and normal eyes.
 
 Course project for AIS412 Deep Learning, Nile University, Fall 2026.
 
-> **Status:** data preparation is finished. Training is the next step, and results will be added here.
+> **Status:** data preparation is finished. U-Net and SA-UNet are being trained. The YOLO
+> models are planned and have not been trained yet. Results will be added here once both U-Nets are scored on the test set.
 
 ## Models
 
-| Model | Why it is included |
-|---|---|
-| U-Net (18 layers) | Baseline, from the SA-UNet paper |
-| [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention |
-| YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels |
-| YOLO26-seg | Newer version of the same approach |
+| Model | Why it is included | Status |
+|---|---|---|
+| U-Net (18 layers) | Baseline, from the SA-UNet paper | Training from scratch |
+| [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention | Training from scratch |
+| YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels | Planned |
+| YOLO26-seg | Newer version of the same approach | Planned |
 
 Both U-Nets match the parameter counts in the paper (535,793 and 537,299 trainable).
 
@@ -45,8 +46,8 @@ the same patient. The full split is in [`results/split.csv`](results/split.csv) 
 
 1. Resize to 1024 x 1024 and train on random 512 x 512 patches with flips, rotation, zoom, brightness and contrast.
 2. Loss: cross-entropy + Dice, because only about 7.5% of pixels are vessel.
-3. Pick the best epoch on the validation set. The test set is used once, at the end.
-4. Report Dice, IoU, sensitivity and specificity, overall and per eye condition.
+3. Pick the best epoch on the validation set. The vessel cut-off is also chosen there. The test set is used once, at the end.
+4. Report Dice, IoU, sensitivity and specificity against the full 2048 x 2048 masks, overall and per eye condition.
 
 For YOLO, each photo is cut into 512 x 512 tiles and every connected piece of vessel becomes one object.
 Redrawing the masks from those polygons gives a Dice of about 0.975, so that is roughly the best YOLO can score.
@@ -63,8 +64,27 @@ cd src
 python prepare.py          # fix masks, split, resize
 python train.py unet
 python train.py sa_unet
+python evaluate.py unet    # choose the cut-off on validation, then score the test set
+python evaluate.py sa_unet
+
+# Planned YOLO comparison: put yolo11s-seg.pt and yolo26s-seg.pt in dl-project/weights first
 python yolo_data.py        # convert masks for YOLO
+python train_yolo.py yolo11s-seg
+python train_yolo.py yolo26s-seg
 ```
+
+## Files
+
+| File | What it does |
+|---|---|
+| `src/config.py` | Paths and settings |
+| `src/prepare.py` | Fixes masks, splits the data, resizes the photos |
+| `src/models.py` | U-Net and SA-UNet |
+| `src/train.py` | Trains either U-Net |
+| `src/evaluate.py` | Scores a trained model and draws example results |
+| `src/yolo_data.py`, `src/train_yolo.py` | Data conversion and training for the YOLO models |
+| `results/split.csv` | Which set each photo belongs to |
+| `results/mask_fixes.csv` | How each of the 18 masks was corrected |
 
 Generated files go to `dl-project` in your home folder. The dataset is not included in this repository.
 
