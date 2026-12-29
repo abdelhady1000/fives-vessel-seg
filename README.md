@@ -1,12 +1,11 @@
 # Retinal Vessel Segmentation on FIVES
 
-Finding blood vessels in eye (fundus) photos, pixel by pixel. We compare four models on the
+Finding blood vessels in eye (fundus) photos, pixel by pixel. We compare two models on the
 [FIVES dataset](https://doi.org/10.1038/s41597-022-01564-3) and check whether the results hold for each
 eye condition: AMD, diabetic retinopathy, glaucoma and normal eyes.
 
 
-> **Status:** data preparation is finished. U-Net and SA-UNet are trained and scored
-> on the test set. The YOLO models are planned and have not been trained yet.
+> **Status:** data preparation is finished. U-Net and SA-UNet are trained and scored on the test set.
 
 ## Results
 
@@ -53,8 +52,6 @@ are in [`results/`](results/).
 |---|---|---|
 | U-Net (18 layers) | Baseline, from the SA-UNet paper | Trained from scratch |
 | [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention | Trained from scratch |
-| YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels | Fine-Tuned |
-| YOLO26-seg | Newer version of the same approach | Planned |
 
 Both U-Nets match the parameter counts in the paper (535,793 and 537,299 trainable).
 
@@ -87,9 +84,6 @@ the same patient. The full split is in [`results/split.csv`](results/split.csv) 
 3. Pick the best epoch on the validation set. The vessel cut-off is also chosen there. The test set is only used for final scoring.
 4. Report Dice, IoU, sensitivity and specificity against the full 2048 x 2048 masks, overall and per eye condition.
 
-For YOLO, each photo is cut into 512 x 512 tiles and every connected piece of vessel becomes one object.
-Redrawing the masks from those polygons gives a Dice of about 0.975, so that is roughly the best YOLO can score.
-
 ## Run it
 
 1. Download FIVES from [figshare](https://doi.org/10.6084/m9.figshare.19688169.v1) and extract it into `Dataset/`.
@@ -105,11 +99,6 @@ python train.py sa_unet --patience 60    # run all 60 epochs
 python evaluate.py unet    # choose the cut-off on validation, then score the test set
 python evaluate.py sa_unet
 python figures.py          # comparison figures and pixel chart
-
-# Planned YOLO comparison: put yolo11s-seg.pt and yolo26s-seg.pt in dl-project/weights first
-python yolo_data.py        # convert masks for YOLO
-python train_yolo.py yolo11s-seg
-python train_yolo.py yolo26s-seg
 ```
 
 ## Files
@@ -122,7 +111,6 @@ python train_yolo.py yolo26s-seg
 | `src/train.py` | Trains either U-Net |
 | `src/evaluate.py` | Scores a trained model and draws example results |
 | `src/figures.py` | Draws the paper-style comparison figures and the pixel chart |
-| `src/yolo_data.py`, `src/train_yolo.py` | Data conversion and training for the YOLO models |
 | `results/split.csv` | Which set each photo belongs to |
 | `results/mask_fixes.csv` | How each of the 18 masks was corrected |
 
