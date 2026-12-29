@@ -53,7 +53,7 @@ are in [`results/`](results/).
 |---|---|---|
 | U-Net (18 layers) | Baseline, from the SA-UNet paper | Trained from scratch |
 | [SA-UNet](https://arxiv.org/abs/2004.03696) | The same network plus DropBlock, batch norm and spatial attention | Trained from scratch |
-| YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels | Planned |
+| YOLO11-seg | Instance segmentation, to test an object-based approach on thin vessels | Fine-Tuned |
 | YOLO26-seg | Newer version of the same approach | Planned |
 
 Both U-Nets match the parameter counts in the paper (535,793 and 537,299 trainable).
