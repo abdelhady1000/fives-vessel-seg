@@ -1,0 +1,3 @@
+Source,Dice (%),MCC (%)
+Published FR-UNet DiceBCE (Table 3),90.37,89.80
+Local best validation checkpoint on test,83.62,83.51

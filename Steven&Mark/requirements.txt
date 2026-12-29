@@ -1,0 +1,14 @@
+# Viewing saved notebook outputs requires no installation.
+# Analysis and notebook kernel
+ipykernel>=6.29
+numpy>=1.24
+opencv-python-headless>=4.8
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+Pillow>=10
+# EDA and evaluation workbook
+openpyxl>=3.1
+# Notebooks 01-04 require a CUDA-enabled torch build. Install it first.
+torch>=2.4
+tqdm>=4.65
