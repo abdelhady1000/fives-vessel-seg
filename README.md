@@ -5,6 +5,8 @@ Finding blood vessels in eye (fundus) photos, pixel by pixel. We compare two mod
 eye condition: AMD, diabetic retinopathy, glaucoma and normal eyes.
 
 
+**[Read the full project documentation (PDF)](docs/final_discussion.pdf)**
+
 > **Status:** data preparation is finished. U-Net and SA-UNet are trained and scored on the test set.
 
 ## Results
