@@ -15,21 +15,21 @@ Average over the 200 test photos, one training run per model:
 | Model | Dice | IoU | Sensitivity | Specificity |
 |---|---|---|---|---|
 | **U-Net** | **0.892** | **0.816** | 0.878 | **0.994** |
-| SA-UNet | 0.866 | 0.776 | **0.890** | 0.989 |
+| SA-UNet | 0.871 | 0.782 | **0.883** | 0.990 |
 
 Dice by eye condition (50 photos each):
 
 | Model | AMD | Diabetic retinopathy | Glaucoma | Normal |
 |---|---|---|---|---|
 | U-Net | 0.921 | 0.894 | 0.850 | 0.904 |
-| SA-UNet | 0.894 | 0.868 | 0.819 | 0.885 |
+| SA-UNet | 0.896 | 0.872 | 0.828 | 0.888 |
 
-- U-Net scored higher than SA-UNet on 195 of the 200 photos. SA-UNet finds slightly more vessel pixels but marks
+- U-Net scored higher than SA-UNet on 193 of the 200 photos. SA-UNet finds slightly more vessel pixels but marks
   more false ones.
-- This does not show that SA-UNet is a weaker design. Its training stopped early at epoch 35 of 60, while the learning
-  rate was still high, and U-Net ran all 60. SA-UNet's chosen cut-off (0.7) was also the highest one we tried.
+- Both models trained for 60 epochs with the same settings. This does not show that SA-UNet is a weaker design in
+  general: each model was trained once, and SA-UNet's chosen cut-off (0.7) was the highest one we tried.
 - Glaucoma scores lowest partly because of two very dark photos, `122_G` and `123_G`, where both models fail
-  (Dice 0.07 to 0.12). Without them, glaucoma Dice is 0.881 for U-Net and 0.850 for SA-UNet.
+  (Dice 0.09 to 0.12). Without them, glaucoma Dice is 0.881 for U-Net and 0.858 for SA-UNet.
 
 Two test photos per eye condition, one lower-scoring and one higher-scoring. White is correct, red is a false alarm,
 blue is a missed vessel:
@@ -84,7 +84,7 @@ the same patient. The full split is in [`results/split.csv`](results/split.csv) 
 
 1. Resize to 1024 x 1024 and train on random 512 x 512 patches with flips, rotation, zoom, brightness and contrast.
 2. Loss: cross-entropy + Dice, because only about 7.5% of pixels are vessel.
-3. Pick the best epoch on the validation set. The vessel cut-off is also chosen there. The test set is used once, at the end.
+3. Pick the best epoch on the validation set. The vessel cut-off is also chosen there. The test set is only used for final scoring.
 4. Report Dice, IoU, sensitivity and specificity against the full 2048 x 2048 masks, overall and per eye condition.
 
 For YOLO, each photo is cut into 512 x 512 tiles and every connected piece of vessel becomes one object.
@@ -101,7 +101,7 @@ pip install -r requirements.txt
 cd src
 python prepare.py          # fix masks, split, resize
 python train.py unet
-python train.py sa_unet
+python train.py sa_unet --patience 60    # run all 60 epochs
 python evaluate.py unet    # choose the cut-off on validation, then score the test set
 python evaluate.py sa_unet
 python figures.py          # comparison figures and pixel chart
