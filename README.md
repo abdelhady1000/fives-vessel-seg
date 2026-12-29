@@ -17,7 +17,7 @@ Average over the 200 test photos, one training run per model:
 |---|---|---|---|---|
 | **U-Net** | **0.892** | **0.816** | 0.878 | **0.994** |
 | SA-UNet | 0.871 | 0.782 | **0.883** | 0.990 |
-| YOLO11s-seg | 0.888 | 0.803 | **0.869** | 0.994 |
+| YOLO11s-seg | 0.865 | 0.771 | **0.857** | 0.992 |
 
 Dice by eye condition (50 photos each):
 
@@ -25,7 +25,7 @@ Dice by eye condition (50 photos each):
 |---|---|---|---|---|
 | U-Net | 0.921 | 0.894 | 0.850 | 0.904 |
 | SA-UNet | 0.896 | 0.872 | 0.828 | 0.888 |
-| YOLO11s-seg | 0.889 | 0.865 | 0.873 | 0.924 |
+| YOLO11s-seg | 0.896 | 0.863 | 0.825 | 0.876|
 
 - U-Net scored higher than SA-UNet on 193 of the 200 photos. SA-UNet finds slightly more vessel pixels but marks
   more false ones.
