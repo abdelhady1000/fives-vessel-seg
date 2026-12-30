@@ -13,3 +13,9 @@ runs/
 *.pt
 *.npy
 .claude/
+YOLO11-seg/yolo_2048/
+YOLO11-seg/yolo_sample/
+YOLO11-seg/weights/
+YOLO11-seg/runtime/
+YOLO11-seg/evaluation/
+YOLO11-seg/YOLO_DataLoader_Check.png

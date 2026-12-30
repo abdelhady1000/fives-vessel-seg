@@ -1,0 +1,31 @@
+scored_at,model,group,dice,iou,sensitivity,specificity
+2048,unet,AMD,0.9205,0.8555,0.9173,0.9938
+2048,unet,Diabetic retinopathy,0.894,0.8132,0.8739,0.9947
+2048,unet,Glaucoma,0.8504,0.7667,0.8203,0.9959
+2048,unet,Normal,0.904,0.8275,0.9003,0.9918
+2048,unet,All,0.8923,0.8157,0.8779,0.9941
+2048,sa_unet,AMD,0.8961,0.8153,0.9162,0.9897
+2048,sa_unet,Diabetic retinopathy,0.8718,0.7786,0.8753,0.9914
+2048,sa_unet,Glaucoma,0.8278,0.7343,0.8196,0.9937
+2048,sa_unet,Normal,0.8884,0.8017,0.9221,0.9858
+2048,sa_unet,All,0.871,0.7825,0.8833,0.9902
+2048,yolo11s-seg,AMD,0.896,,,
+2048,yolo11s-seg,Diabetic retinopathy,0.863,,,
+2048,yolo11s-seg,Glaucoma,0.825,,,
+2048,yolo11s-seg,Normal,0.876,,,
+2048,yolo11s-seg,All,0.865,0.771,0.857,0.992
+512,unet,AMD,0.8619,0.7591,0.8435,0.9906
+512,unet,Diabetic retinopathy,0.8518,0.7451,0.8191,0.993
+512,unet,Glaucoma,0.7985,0.685,0.7567,0.9936
+512,unet,Normal,0.8534,0.7458,0.8351,0.9889
+512,unet,All,0.8414,0.7337,0.8136,0.9915
+512,sa_unet,AMD,0.842,0.7292,0.8431,0.987
+512,sa_unet,Diabetic retinopathy,0.8316,0.7161,0.8191,0.9901
+512,sa_unet,Glaucoma,0.7769,0.6562,0.7534,0.9916
+512,sa_unet,Normal,0.8423,0.7288,0.8564,0.9837
+512,sa_unet,All,0.8232,0.7076,0.818,0.9881
+512,fr_unet,AMD,0.883,0.797,0.8648,0.9927
+512,fr_unet,Diabetic retinopathy,0.8483,0.7527,0.8035,0.9951
+512,fr_unet,Glaucoma,0.7714,0.6714,0.7161,0.9956
+512,fr_unet,Normal,0.842,0.7333,0.8153,0.9896
+512,fr_unet,All,0.8362,0.7386,0.7999,0.9933

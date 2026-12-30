@@ -62,6 +62,14 @@ def main():
     classes = batch["cls"]
     boxes = batch["bboxes"]
 
+    # Recent Ultralytics versions return one mask per object in "val" mode
+    # instead of one overlap map per tile. Join them into one map per tile.
+    if not dataset.transforms.transforms[-1].mask_overlap:
+        merged = torch.zeros(len(images), *masks.shape[-2:])
+        for mask, tile in zip(masks, batch["batch_idx"].long().view(-1)):
+            merged[tile] = torch.maximum(merged[tile], (mask > 0).float())
+        masks = merged
+
     print("\n========== DATASET INFO ==========")
 
     print("Dataset size:", len(dataset))
@@ -128,4 +136,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()
